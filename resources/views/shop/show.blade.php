@@ -31,6 +31,23 @@
             </div>
 
             <div class="detail-actions">
+                @if($product->stock > 0)
+                    <form method="POST" action="{{ route('cart.store', $product) }}">
+                        @csrf
+                        <label for="quantity">Jumlah</label>
+                        <input
+                            style="width:70px"
+                            type="number"
+                            name="quantity"
+                            id="quantity"
+                            min="1"
+                            max="{{ $product->stock }}"
+                            value="1"
+                        >
+                        <button type="submit" class="btn">Tambah ke Keranjang</button>
+                    </form>
+                @endif
+
                 <a href="{{ route('shop.index') }}" class="btn btn-light">
                     Lihat Produk Lain
                 </a>
