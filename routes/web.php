@@ -8,6 +8,8 @@ use App\Http\Controllers\Admin\ShippingServiceController;
 use App\Http\Controllers\ProductCatalogController;
 use App\Http\Controllers\CartController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\CustomerOrderController;
 
 // Route halaman toko
 Route::get('/', [ProductCatalogController::class, 'index'])
@@ -90,8 +92,10 @@ Route::prefix('admin')
             ->name('shipping.destroy');
     });
 
-// Route keranjang customer
+// Route keranjang, checkout, dan pesanan customer
 Route::middleware(['auth', 'role:customer'])->group(function () {
+
+    // Route keranjang customer
     Route::get('/keranjang', [CartController::class, 'index'])
         ->name('cart.index');
 
@@ -103,4 +107,18 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
 
     Route::delete('/keranjang/{product}', [CartController::class, 'destroy'])
         ->name('cart.destroy');
+
+    // Route checkout
+    Route::get('/checkout', [CheckoutController::class, 'index'])
+        ->name('checkout.index');
+
+    Route::post('/checkout', [CheckoutController::class, 'store'])
+        ->name('checkout.store');
+
+    // Route riwayat pesanan
+    Route::get('/pesanan', [CustomerOrderController::class, 'index'])
+        ->name('orders.index');
+
+    Route::get('/pesanan/{order}', [CustomerOrderController::class, 'show'])
+        ->name('orders.show');
 });
