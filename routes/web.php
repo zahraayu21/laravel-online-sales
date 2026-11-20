@@ -5,12 +5,15 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\StockController;
 use App\Http\Controllers\Admin\ShippingServiceController;
+use App\Http\Controllers\ProductCatalogController;
 use Illuminate\Support\Facades\Route;
 
-// Halaman toko sementara
-Route::get('/', function () {
-    return view('shop.placeholder');
-})->name('shop.index');
+// Route halaman toko
+Route::get('/', [ProductCatalogController::class, 'index'])
+    ->name('shop.index');
+
+Route::get('/produk/{product:slug}', [ProductCatalogController::class, 'show'])
+    ->name('shop.show');
 
 // Route autentikasi
 Route::middleware('guest')->group(function () {
@@ -84,5 +87,4 @@ Route::prefix('admin')
 
         Route::delete('/shipping/{shippingService}', [ShippingServiceController::class, 'destroy'])
             ->name('shipping.destroy');
-
     });
