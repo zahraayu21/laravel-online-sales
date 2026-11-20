@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\StockController;
+use App\Http\Controllers\Admin\ShippingServiceController;
+use Illuminate\Support\Facades\Route;
 
 // Halaman toko sementara
 Route::get('/', function () {
@@ -37,6 +39,7 @@ Route::get('/admin', function () {
     ->middleware(['auth', 'role:admin'])
     ->name('admin.dashboard');
 
+// Group route admin
 Route::prefix('admin')
     ->name('admin.')
     ->middleware(['auth', 'role:admin'])
@@ -58,5 +61,28 @@ Route::prefix('admin')
         // Route produk
         Route::resource('products', AdminProductController::class)
             ->except('show');
+
+        // Route barang masuk dan histori stok
+        Route::get('/stock', [StockController::class, 'index'])
+            ->name('stock.index');
+
+        Route::get('/stock/create', [StockController::class, 'create'])
+            ->name('stock.create');
+
+        Route::post('/stock', [StockController::class, 'store'])
+            ->name('stock.store');
+
+        // Route pengelolaan ekspedisi
+        Route::get('/shipping', [ShippingServiceController::class, 'index'])
+            ->name('shipping.index');
+
+        Route::post('/shipping', [ShippingServiceController::class, 'store'])
+            ->name('shipping.store');
+
+        Route::put('/shipping/{shippingService}', [ShippingServiceController::class, 'update'])
+            ->name('shipping.update');
+
+        Route::delete('/shipping/{shippingService}', [ShippingServiceController::class, 'destroy'])
+            ->name('shipping.destroy');
 
     });
