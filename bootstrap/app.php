@@ -27,4 +27,5 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions ->shouldRenderJsonWhen(function ($request, $exception){
             return $request->is('api/*');
         });
+        
     })->create();
